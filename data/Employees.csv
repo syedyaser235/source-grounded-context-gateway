@@ -1,0 +1,4 @@
+﻿employee_id,name,department,employment_type,join_date,leave_balance,access_scope
+E001,Ankit,Engineering,Full-time,2023-06-01,12,public
+E002,Bashir,Sales,Full-time,2024-02-15,8,public
+E003,Chandra,Engineering,Contractor,2025-01-10,5,public
