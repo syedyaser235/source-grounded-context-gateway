@@ -1,0 +1,740 @@
+{
+  "summary": {
+    "total_evidence": 24,
+    "duplicates": 1,
+    "conflicts": 1,
+    "stale": 2,
+    "resolved_conflicts": 1
+  },
+  "issues": {
+    "duplicates": [
+      {
+        "evidence_id": "LEAVE-POLICY-02:contractor:annual_leave_days",
+        "duplicate_of": "LEAVE-POLICY-01:contractor:annual_leave_days"
+      }
+    ],
+    "conflicts": [
+      {
+        "entity_id": "employment_type:full-time",
+        "predicate": "annual_leave_days",
+        "records": [
+          {
+            "evidence_id": "LEAVE-POLICY-01:full-time:annual_leave_days",
+            "value": 18,
+            "source": "leave_policy_01.md",
+            "effective_from": "2025-01-01",
+            "status": "superseded",
+            "freshness": "stale"
+          },
+          {
+            "evidence_id": "LEAVE-POLICY-02:full-time:annual_leave_days",
+            "value": 20,
+            "source": "leave_policy_02.md",
+            "effective_from": "2026-01-01",
+            "status": "current",
+            "freshness": "current"
+          }
+        ]
+      }
+    ],
+    "stale": [
+      {
+        "evidence_id": "LEAVE-POLICY-01:full-time:annual_leave_days",
+        "reason": "Evidence is marked as stale"
+      },
+      {
+        "evidence_id": "LEAVE-POLICY-01:contractor:annual_leave_days",
+        "reason": "Evidence is marked as stale"
+      }
+    ]
+  },
+  "resolution": {
+    "resolved_evidence": [
+      {
+        "evidence_id": "employees:E001:name",
+        "entity_id": "employee:E001",
+        "source": {
+          "source_id": "employees",
+          "source_type": "structured_employee_data",
+          "source_reference": "Employees.csv"
+        },
+        "provenance": {
+          "observed_at": "2026-08-21T15:55:25.305301+00:00",
+          "effective_from": null,
+          "effective_to": null,
+          "freshness": "current"
+        },
+        "governance": {
+          "access_scope": "public"
+        },
+        "content": {
+          "fact_type": "employee_attribute",
+          "subject": "E001",
+          "predicate": "name",
+          "value": "Ankit"
+        },
+        "quality": {
+          "extraction_confidence": 1.0,
+          "status": "active",
+          "conflict_group": null
+        }
+      },
+      {
+        "evidence_id": "employees:E001:department",
+        "entity_id": "employee:E001",
+        "source": {
+          "source_id": "employees",
+          "source_type": "structured_employee_data",
+          "source_reference": "Employees.csv"
+        },
+        "provenance": {
+          "observed_at": "2026-08-21T15:55:25.305301+00:00",
+          "effective_from": null,
+          "effective_to": null,
+          "freshness": "current"
+        },
+        "governance": {
+          "access_scope": "public"
+        },
+        "content": {
+          "fact_type": "employee_attribute",
+          "subject": "E001",
+          "predicate": "department",
+          "value": "Engineering"
+        },
+        "quality": {
+          "extraction_confidence": 1.0,
+          "status": "active",
+          "conflict_group": null
+        }
+      },
+      {
+        "evidence_id": "employees:E001:employment_type",
+        "entity_id": "employee:E001",
+        "source": {
+          "source_id": "employees",
+          "source_type": "structured_employee_data",
+          "source_reference": "Employees.csv"
+        },
+        "provenance": {
+          "observed_at": "2026-08-21T15:55:25.305301+00:00",
+          "effective_from": null,
+          "effective_to": null,
+          "freshness": "current"
+        },
+        "governance": {
+          "access_scope": "public"
+        },
+        "content": {
+          "fact_type": "employee_attribute",
+          "subject": "E001",
+          "predicate": "employment_type",
+          "value": "Full-time"
+        },
+        "quality": {
+          "extraction_confidence": 1.0,
+          "status": "active",
+          "conflict_group": null
+        }
+      },
+      {
+        "evidence_id": "employees:E001:join_date",
+        "entity_id": "employee:E001",
+        "source": {
+          "source_id": "employees",
+          "source_type": "structured_employee_data",
+          "source_reference": "Employees.csv"
+        },
+        "provenance": {
+          "observed_at": "2026-08-21T15:55:25.305301+00:00",
+          "effective_from": null,
+          "effective_to": null,
+          "freshness": "current"
+        },
+        "governance": {
+          "access_scope": "public"
+        },
+        "content": {
+          "fact_type": "employee_attribute",
+          "subject": "E001",
+          "predicate": "join_date",
+          "value": "2023-06-01"
+        },
+        "quality": {
+          "extraction_confidence": 1.0,
+          "status": "active",
+          "conflict_group": null
+        }
+      },
+      {
+        "evidence_id": "employees:E001:leave_balance",
+        "entity_id": "employee:E001",
+        "source": {
+          "source_id": "employees",
+          "source_type": "structured_employee_data",
+          "source_reference": "Employees.csv"
+        },
+        "provenance": {
+          "observed_at": "2026-08-21T15:55:25.305301+00:00",
+          "effective_from": null,
+          "effective_to": null,
+          "freshness": "current"
+        },
+        "governance": {
+          "access_scope": "public"
+        },
+        "content": {
+          "fact_type": "employee_attribute",
+          "subject": "E001",
+          "predicate": "leave_balance",
+          "value": 12
+        },
+        "quality": {
+          "extraction_confidence": 1.0,
+          "status": "active",
+          "conflict_group": null
+        }
+      },
+      {
+        "evidence_id": "employees:E002:name",
+        "entity_id": "employee:E002",
+        "source": {
+          "source_id": "employees",
+          "source_type": "structured_employee_data",
+          "source_reference": "Employees.csv"
+        },
+        "provenance": {
+          "observed_at": "2026-08-21T15:55:25.305301+00:00",
+          "effective_from": null,
+          "effective_to": null,
+          "freshness": "current"
+        },
+        "governance": {
+          "access_scope": "public"
+        },
+        "content": {
+          "fact_type": "employee_attribute",
+          "subject": "E002",
+          "predicate": "name",
+          "value": "Bashir"
+        },
+        "quality": {
+          "extraction_confidence": 1.0,
+          "status": "active",
+          "conflict_group": null
+        }
+      },
+      {
+        "evidence_id": "employees:E002:department",
+        "entity_id": "employee:E002",
+        "source": {
+          "source_id": "employees",
+          "source_type": "structured_employee_data",
+          "source_reference": "Employees.csv"
+        },
+        "provenance": {
+          "observed_at": "2026-08-21T15:55:25.305301+00:00",
+          "effective_from": null,
+          "effective_to": null,
+          "freshness": "current"
+        },
+        "governance": {
+          "access_scope": "public"
+        },
+        "content": {
+          "fact_type": "employee_attribute",
+          "subject": "E002",
+          "predicate": "department",
+          "value": "Sales"
+        },
+        "quality": {
+          "extraction_confidence": 1.0,
+          "status": "active",
+          "conflict_group": null
+        }
+      },
+      {
+        "evidence_id": "employees:E002:employment_type",
+        "entity_id": "employee:E002",
+        "source": {
+          "source_id": "employees",
+          "source_type": "structured_employee_data",
+          "source_reference": "Employees.csv"
+        },
+        "provenance": {
+          "observed_at": "2026-08-21T15:55:25.305301+00:00",
+          "effective_from": null,
+          "effective_to": null,
+          "freshness": "current"
+        },
+        "governance": {
+          "access_scope": "public"
+        },
+        "content": {
+          "fact_type": "employee_attribute",
+          "subject": "E002",
+          "predicate": "employment_type",
+          "value": "Full-time"
+        },
+        "quality": {
+          "extraction_confidence": 1.0,
+          "status": "active",
+          "conflict_group": null
+        }
+      },
+      {
+        "evidence_id": "employees:E002:join_date",
+        "entity_id": "employee:E002",
+        "source": {
+          "source_id": "employees",
+          "source_type": "structured_employee_data",
+          "source_reference": "Employees.csv"
+        },
+        "provenance": {
+          "observed_at": "2026-08-21T15:55:25.305301+00:00",
+          "effective_from": null,
+          "effective_to": null,
+          "freshness": "current"
+        },
+        "governance": {
+          "access_scope": "public"
+        },
+        "content": {
+          "fact_type": "employee_attribute",
+          "subject": "E002",
+          "predicate": "join_date",
+          "value": "2024-02-15"
+        },
+        "quality": {
+          "extraction_confidence": 1.0,
+          "status": "active",
+          "conflict_group": null
+        }
+      },
+      {
+        "evidence_id": "employees:E002:leave_balance",
+        "entity_id": "employee:E002",
+        "source": {
+          "source_id": "employees",
+          "source_type": "structured_employee_data",
+          "source_reference": "Employees.csv"
+        },
+        "provenance": {
+          "observed_at": "2026-08-21T15:55:25.305301+00:00",
+          "effective_from": null,
+          "effective_to": null,
+          "freshness": "current"
+        },
+        "governance": {
+          "access_scope": "public"
+        },
+        "content": {
+          "fact_type": "employee_attribute",
+          "subject": "E002",
+          "predicate": "leave_balance",
+          "value": 8
+        },
+        "quality": {
+          "extraction_confidence": 1.0,
+          "status": "active",
+          "conflict_group": null
+        }
+      },
+      {
+        "evidence_id": "employees:E003:name",
+        "entity_id": "employee:E003",
+        "source": {
+          "source_id": "employees",
+          "source_type": "structured_employee_data",
+          "source_reference": "Employees.csv"
+        },
+        "provenance": {
+          "observed_at": "2026-08-21T15:55:25.305301+00:00",
+          "effective_from": null,
+          "effective_to": null,
+          "freshness": "current"
+        },
+        "governance": {
+          "access_scope": "public"
+        },
+        "content": {
+          "fact_type": "employee_attribute",
+          "subject": "E003",
+          "predicate": "name",
+          "value": "Chandra"
+        },
+        "quality": {
+          "extraction_confidence": 1.0,
+          "status": "active",
+          "conflict_group": null
+        }
+      },
+      {
+        "evidence_id": "employees:E003:department",
+        "entity_id": "employee:E003",
+        "source": {
+          "source_id": "employees",
+          "source_type": "structured_employee_data",
+          "source_reference": "Employees.csv"
+        },
+        "provenance": {
+          "observed_at": "2026-08-21T15:55:25.305301+00:00",
+          "effective_from": null,
+          "effective_to": null,
+          "freshness": "current"
+        },
+        "governance": {
+          "access_scope": "public"
+        },
+        "content": {
+          "fact_type": "employee_attribute",
+          "subject": "E003",
+          "predicate": "department",
+          "value": "Engineering"
+        },
+        "quality": {
+          "extraction_confidence": 1.0,
+          "status": "active",
+          "conflict_group": null
+        }
+      },
+      {
+        "evidence_id": "employees:E003:employment_type",
+        "entity_id": "employee:E003",
+        "source": {
+          "source_id": "employees",
+          "source_type": "structured_employee_data",
+          "source_reference": "Employees.csv"
+        },
+        "provenance": {
+          "observed_at": "2026-08-21T15:55:25.305301+00:00",
+          "effective_from": null,
+          "effective_to": null,
+          "freshness": "current"
+        },
+        "governance": {
+          "access_scope": "public"
+        },
+        "content": {
+          "fact_type": "employee_attribute",
+          "subject": "E003",
+          "predicate": "employment_type",
+          "value": "Contractor"
+        },
+        "quality": {
+          "extraction_confidence": 1.0,
+          "status": "active",
+          "conflict_group": null
+        }
+      },
+      {
+        "evidence_id": "employees:E003:join_date",
+        "entity_id": "employee:E003",
+        "source": {
+          "source_id": "employees",
+          "source_type": "structured_employee_data",
+          "source_reference": "Employees.csv"
+        },
+        "provenance": {
+          "observed_at": "2026-08-21T15:55:25.305301+00:00",
+          "effective_from": null,
+          "effective_to": null,
+          "freshness": "current"
+        },
+        "governance": {
+          "access_scope": "public"
+        },
+        "content": {
+          "fact_type": "employee_attribute",
+          "subject": "E003",
+          "predicate": "join_date",
+          "value": "2025-01-10"
+        },
+        "quality": {
+          "extraction_confidence": 1.0,
+          "status": "active",
+          "conflict_group": null
+        }
+      },
+      {
+        "evidence_id": "employees:E003:leave_balance",
+        "entity_id": "employee:E003",
+        "source": {
+          "source_id": "employees",
+          "source_type": "structured_employee_data",
+          "source_reference": "Employees.csv"
+        },
+        "provenance": {
+          "observed_at": "2026-08-21T15:55:25.305301+00:00",
+          "effective_from": null,
+          "effective_to": null,
+          "freshness": "current"
+        },
+        "governance": {
+          "access_scope": "public"
+        },
+        "content": {
+          "fact_type": "employee_attribute",
+          "subject": "E003",
+          "predicate": "leave_balance",
+          "value": 5
+        },
+        "quality": {
+          "extraction_confidence": 1.0,
+          "status": "active",
+          "conflict_group": null
+        }
+      },
+      {
+        "evidence_id": "ceo_notes:E001:0",
+        "entity_id": "employee:E001",
+        "source": {
+          "source_id": "ceo_notes",
+          "source_type": "private_structured_notes",
+          "source_reference": "CEO Notes.csv"
+        },
+        "provenance": {
+          "observed_at": "2026-08-21T15:55:25.306847+00:00",
+          "effective_from": null,
+          "effective_to": null,
+          "freshness": "current"
+        },
+        "governance": {
+          "access_scope": "private"
+        },
+        "content": {
+          "fact_type": "management_note",
+          "subject": "E001",
+          "predicate": "management_note",
+          "value": "Ankit is being considered for promotion"
+        },
+        "quality": {
+          "extraction_confidence": 1.0,
+          "status": "active",
+          "conflict_group": null
+        }
+      },
+      {
+        "evidence_id": "ceo_notes:E002:1",
+        "entity_id": "employee:E002",
+        "source": {
+          "source_id": "ceo_notes",
+          "source_type": "private_structured_notes",
+          "source_reference": "CEO Notes.csv"
+        },
+        "provenance": {
+          "observed_at": "2026-08-21T15:55:25.306847+00:00",
+          "effective_from": null,
+          "effective_to": null,
+          "freshness": "current"
+        },
+        "governance": {
+          "access_scope": "private"
+        },
+        "content": {
+          "fact_type": "management_note",
+          "subject": "E002",
+          "predicate": "management_note",
+          "value": "Bashir has requested a salary review"
+        },
+        "quality": {
+          "extraction_confidence": 1.0,
+          "status": "active",
+          "conflict_group": null
+        }
+      },
+      {
+        "evidence_id": "ceo_notes:E003:2",
+        "entity_id": "employee:E003",
+        "source": {
+          "source_id": "ceo_notes",
+          "source_type": "private_structured_notes",
+          "source_reference": "CEO Notes.csv"
+        },
+        "provenance": {
+          "observed_at": "2026-08-21T15:55:25.306847+00:00",
+          "effective_from": null,
+          "effective_to": null,
+          "freshness": "current"
+        },
+        "governance": {
+          "access_scope": "private"
+        },
+        "content": {
+          "fact_type": "management_note",
+          "subject": "E003",
+          "predicate": "management_note",
+          "value": "No Contract renewal for Chandra"
+        },
+        "quality": {
+          "extraction_confidence": 1.0,
+          "status": "active",
+          "conflict_group": null
+        }
+      },
+      {
+        "evidence_id": "LEAVE-POLICY-02:full-time:annual_leave_days",
+        "entity_id": "employment_type:full-time",
+        "source": {
+          "source_id": "LEAVE-POLICY-02",
+          "source_type": "unstructured_policy",
+          "source_reference": "leave_policy_02.md"
+        },
+        "provenance": {
+          "observed_at": "2026-08-21T15:55:25.308644+00:00",
+          "effective_from": "2026-01-01",
+          "effective_to": null,
+          "freshness": "current"
+        },
+        "governance": {
+          "access_scope": "public"
+        },
+        "content": {
+          "fact_type": "policy_entitlement",
+          "subject": "Full-time employees",
+          "predicate": "annual_leave_days",
+          "value": 20
+        },
+        "quality": {
+          "extraction_confidence": 1.0,
+          "status": "current",
+          "conflict_group": "annual_leave:full-time"
+        }
+      },
+      {
+        "evidence_id": "LEAVE-POLICY-01:contractor:annual_leave_days",
+        "entity_id": "employment_type:contractor",
+        "source": {
+          "source_id": "LEAVE-POLICY-01",
+          "source_type": "unstructured_policy",
+          "source_reference": "leave_policy_01.md"
+        },
+        "provenance": {
+          "observed_at": "2026-08-21T15:55:25.307773+00:00",
+          "effective_from": "2025-01-01",
+          "effective_to": null,
+          "freshness": "stale"
+        },
+        "governance": {
+          "access_scope": "public"
+        },
+        "content": {
+          "fact_type": "policy_entitlement",
+          "subject": "Contractors",
+          "predicate": "annual_leave_days",
+          "value": 10
+        },
+        "quality": {
+          "extraction_confidence": 1.0,
+          "status": "superseded",
+          "conflict_group": "annual_leave:contractor"
+        }
+      },
+      {
+        "evidence_id": "LEAVE-POLICY-02:contractor:annual_leave_days",
+        "entity_id": "employment_type:contractor",
+        "source": {
+          "source_id": "LEAVE-POLICY-02",
+          "source_type": "unstructured_policy",
+          "source_reference": "leave_policy_02.md"
+        },
+        "provenance": {
+          "observed_at": "2026-08-21T15:55:25.308644+00:00",
+          "effective_from": "2026-01-01",
+          "effective_to": null,
+          "freshness": "current"
+        },
+        "governance": {
+          "access_scope": "public"
+        },
+        "content": {
+          "fact_type": "policy_entitlement",
+          "subject": "Contractors",
+          "predicate": "annual_leave_days",
+          "value": 10
+        },
+        "quality": {
+          "extraction_confidence": 1.0,
+          "status": "current",
+          "conflict_group": "annual_leave:contractor"
+        }
+      },
+      {
+        "evidence_id": "LEAVE-POLICY-02:full-time:parental_leave_days",
+        "entity_id": "employment_type:full-time",
+        "source": {
+          "source_id": "LEAVE-POLICY-02",
+          "source_type": "unstructured_policy",
+          "source_reference": "leave_policy_02.md"
+        },
+        "provenance": {
+          "observed_at": "2026-08-21T15:55:25.308644+00:00",
+          "effective_from": "2026-01-01",
+          "effective_to": null,
+          "freshness": "current"
+        },
+        "governance": {
+          "access_scope": "public"
+        },
+        "content": {
+          "fact_type": "policy_entitlement",
+          "subject": "Full-time employees",
+          "predicate": "parental_leave_days",
+          "value": 7
+        },
+        "quality": {
+          "extraction_confidence": 1.0,
+          "status": "current",
+          "conflict_group": "parental_leave:full-time"
+        }
+      },
+      {
+        "evidence_id": "LEAVE-POLICY-02:contractor:parental_leave_eligible",
+        "entity_id": "employment_type:contractor",
+        "source": {
+          "source_id": "LEAVE-POLICY-02",
+          "source_type": "unstructured_policy",
+          "source_reference": "leave_policy_02.md"
+        },
+        "provenance": {
+          "observed_at": "2026-08-21T15:55:25.308644+00:00",
+          "effective_from": "2026-01-01",
+          "effective_to": null,
+          "freshness": "current"
+        },
+        "governance": {
+          "access_scope": "public"
+        },
+        "content": {
+          "fact_type": "policy_eligibility",
+          "subject": "Contractors",
+          "predicate": "parental_leave_eligible",
+          "value": false
+        },
+        "quality": {
+          "extraction_confidence": 1.0,
+          "status": "current",
+          "conflict_group": "parental_leave:contractor"
+        }
+      }
+    ],
+    "warnings": [
+      {
+        "entity_id": "employment_type:full-time",
+        "predicate": "annual_leave_days",
+        "selected_evidence_id": "LEAVE-POLICY-02:full-time:annual_leave_days",
+        "selected_value": 20,
+        "reason": "Conflicting evidence resolved using status and effective date.",
+        "conflicting_evidence": [
+          {
+            "evidence_id": "LEAVE-POLICY-01:full-time:annual_leave_days",
+            "value": 18,
+            "source": "leave_policy_01.md",
+            "status": "superseded",
+            "effective_from": "2025-01-01"
+          }
+        ]
+      }
+    ]
+  }
+}

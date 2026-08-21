@@ -413,133 +413,6 @@ def normalize_leave_policy(document):
 
     return normalized
 
-def validate_evidence(evidence):
-    """
-    Validate normalized evidence records.
-
-    Raises:
-        ValueError: if the normalized evidence violates
-                    the expected contract.
-    """
-
-    required_top_level = {
-        "evidence_id",
-        "entity_id",
-        "source",
-        "provenance",
-        "governance",
-        "content",
-        "quality",
-    }
-
-    required_source = {
-        "source_id",
-        "source_type",
-        "source_reference",
-    }
-
-    required_provenance = {
-        "observed_at",
-        "effective_from",
-        "effective_to",
-        "freshness",
-    }
-
-    required_governance = {
-        "access_scope",
-    }
-
-    required_content = {
-        "fact_type",
-        "subject",
-        "predicate",
-        "value",
-    }
-
-    required_quality = {
-        "extraction_confidence",
-        "status",
-        "conflict_group",
-    }
-
-    evidence_ids = set()
-
-    for index, record in enumerate(evidence):
-
-        # -------------------------
-        # Top-level fields
-        # -------------------------
-
-        missing = required_top_level - record.keys()
-
-        if missing:
-            raise ValueError(
-                f"Record {index} missing fields: {missing}"
-            )
-
-        # -------------------------
-        # Unique evidence ID
-        # -------------------------
-
-        evidence_id = record["evidence_id"]
-
-        if evidence_id in evidence_ids:
-            raise ValueError(
-                f"Duplicate evidence_id: {evidence_id}"
-            )
-
-        evidence_ids.add(evidence_id)
-
-        # -------------------------
-        # Nested structures
-        # -------------------------
-
-        if required_source - record["source"].keys():
-            raise ValueError(
-                f"Invalid source structure for {evidence_id}"
-            )
-
-        if required_provenance - record["provenance"].keys():
-            raise ValueError(
-                f"Invalid provenance structure for {evidence_id}"
-            )
-
-        if required_governance - record["governance"].keys():
-            raise ValueError(
-                f"Invalid governance structure for {evidence_id}"
-            )
-
-        if required_content - record["content"].keys():
-            raise ValueError(
-                f"Invalid content structure for {evidence_id}"
-            )
-
-        if required_quality - record["quality"].keys():
-            raise ValueError(
-                f"Invalid quality structure for {evidence_id}"
-            )
-
-        # -------------------------
-        # Basic value validation
-        # -------------------------
-
-        confidence = record["quality"]["extraction_confidence"]
-
-        if not 0 <= confidence <= 1:
-            raise ValueError(
-                f"Invalid extraction confidence for {evidence_id}: "
-                f"{confidence}"
-            )
-
-        access_scope = record["governance"]["access_scope"]
-
-        if access_scope not in {"public", "private"}:
-            raise ValueError(
-                f"Invalid access_scope for {evidence_id}: "
-                f"{access_scope}"
-            )
-
-    return True
 
 if __name__ == "__main__":
 
@@ -566,8 +439,6 @@ if __name__ == "__main__":
         + policy_02
     )
 
-    validate_evidence(evidence)
-
     output_path = Path("normalised_data/evidence.json")
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -580,6 +451,6 @@ if __name__ == "__main__":
         )
 
     print(
-        f"Validated and saved {len(evidence)} evidence records "
+        f"Saved {len(evidence)} evidence records "
         f"to {output_path}"
     )
