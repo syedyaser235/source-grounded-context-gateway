@@ -57,3 +57,19 @@ python src/validate.py
 python src/retrieve.py
 python src/evaluate.py
 python demo/downstream_tasks.py
+
+They should inspect:
+
+normalized_data/evidence.json for normalized source-grounded facts and provenance.
+normalized_data/validation_report.json for validation, duplicates, conflicts, and stale evidence.
+Retrieval output for context, warnings, and excluded.
+evaluation/evaluation_report.json for the four required evaluation scenarios and metrics.
+demo/downstream_tasks.py to verify that multiple downstream tasks use the same gateway contract.
+
+The reviewer should verify that:
+
+Returned facts are source-attributed.
+Stale evidence is handled appropriately.
+Private evidence is excluded.
+Only the minimum useful context is passed downstream.
+The evaluation results match the expected scenarios.
