@@ -198,7 +198,7 @@ Both consume:
 }
 ```
 
-See [`demo/downstream_tasks.py`](demo/downstream_tasks.py).
+See [`demo/downstream_tasks.py`](https://github.com/syedyaser235/source-grounded-context-gateway/blob/main/demo/downstream_tasks.py).
 
 ---
 
@@ -235,7 +235,7 @@ See [`DOCUMENTATION.md`](DOCUMENTATION.md) for the full list of assumptions, tra
 
 ChatGPT was used for architecture discussions, implementation assistance, debugging, and evaluation design.
 
-Details on AI usage, failures, manual changes, and audit steps are documented in [`AGENT_WORKFLOW.md`](AGENT_WORKFLOW.md).
+Details on AI usage, failures, manual changes, and audit steps are documented in [`AGENT_WORKFLOW.md`](https://github.com/syedyaser235/source-grounded-context-gateway/blob/main/Agent-workflow.md).
 
 ```
 ```
