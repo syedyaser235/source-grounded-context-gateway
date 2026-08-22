@@ -102,30 +102,20 @@ def interpret_task(query):
     Convert a natural-language HR query into a deterministic
     task specification.
 
-    Input:
-        query: str
-
-    Output:
-        dict containing:
-            entity
-            intent
-            information_needed
-            required_predicates
-            constraints
+    The interpreter identifies:
+    - the entity mentioned in the query
+    - the user's intent
+    - predicates required to answer the query
+    - predicate dependencies
+    - retrieval constraints
     """
 
     query_lower = query.lower()
 
     # --------------------------------------------------
-    # Identify employee name
+    # Load normalized evidence
     # --------------------------------------------------
 
-    entity = {
-        "type": "employee",
-        "name": None,
-    }
-
-    # Load known employee names from normalized evidence.
     evidence_path = Path(
         "normalized_data/evidence.json"
     )
@@ -135,6 +125,10 @@ def interpret_task(query):
         encoding="utf-8"
     ) as f:
         evidence = json.load(f)
+
+    # --------------------------------------------------
+    # Build known entities
+    # --------------------------------------------------
 
     employee_names = {}
 
@@ -150,21 +144,71 @@ def interpret_task(query):
                 str(name).lower()
             ] = employee_id
 
-    # Find an employee name appearing in the query.
-    for name in employee_names:
+    employment_types = {}
+
+    for record in evidence:
+
+        if (
+            record["content"]["predicate"]
+            == "employment_type"
+        ):
+
+            value = str(
+                record["content"]["value"]
+            )
+
+            employment_types[
+                value.lower()
+            ] = f"employment_type:{value.lower()}"
+
+    # --------------------------------------------------
+    # Identify entity
+    # --------------------------------------------------
+
+    entity = {
+        "type": None,
+        "name": None,
+        "id": None,
+    }
+
+    # First look for an employee name.
+    for name, employee_id in employee_names.items():
 
         if re.search(
             rf"\b{re.escape(name)}\b",
             query_lower
         ):
-            entity["name"] = name.title()
+
+            entity = {
+                "type": "employee",
+                "name": name.title(),
+                "id": employee_id,
+            }
+
             break
+
+    # If no employee was found, look for employment type.
+    if entity["type"] is None:
+
+        for employment_type, entity_id in (
+            employment_types.items()
+        ):
+
+            if employment_type in query_lower:
+
+                entity = {
+                    "type": "employment_type",
+                    "name": employment_type,
+                    "id": entity_id,
+                }
+
+                break
 
     # --------------------------------------------------
     # Identify requested predicates
     # --------------------------------------------------
 
-    required_predicates = []
+    requested_predicates = []
 
     for predicate, patterns in PREDICATE_PATTERNS.items():
 
@@ -173,36 +217,36 @@ def interpret_task(query):
             if pattern in query_lower:
 
                 if predicate == "promotion":
-                    required_predicates.append(
+                    requested_predicates.append(
                         "management_note"
                     )
 
                 elif predicate == "salary_review":
-                    required_predicates.append(
+                    requested_predicates.append(
                         "management_note"
                     )
 
                 else:
-                    required_predicates.append(
+                    requested_predicates.append(
                         predicate
                     )
 
                 break
 
     # Remove duplicates while preserving order.
+    requested_predicates = list(
+        dict.fromkeys(requested_predicates)
+    )
+
+    # --------------------------------------------------
+    # Add dependencies
+    # --------------------------------------------------
+
     required_predicates = list(
-        dict.fromkeys(required_predicates)
+        requested_predicates
     )
 
-    # --------------------------------------------------
-    # Add predicate dependencies
-    # --------------------------------------------------
-
-    expanded_predicates = list(
-        required_predicates
-    )
-
-    for predicate in required_predicates:
+    for predicate in requested_predicates:
 
         dependencies = PREDICATE_DEPENDENCIES.get(
             predicate,
@@ -211,8 +255,19 @@ def interpret_task(query):
 
         for dependency in dependencies:
 
-            if dependency not in expanded_predicates:
-                expanded_predicates.append(
+            # If the query already identifies the
+            # employment type, we don't need to retrieve
+            # employment_type separately.
+            if (
+                dependency == "employment_type"
+                and entity["type"]
+                == "employment_type"
+            ):
+                continue
+
+            if dependency not in required_predicates:
+
+                required_predicates.append(
                     dependency
                 )
 
@@ -222,90 +277,112 @@ def interpret_task(query):
 
     if (
         "annual_leave_days"
-        in required_predicates
+        in requested_predicates
     ):
+
         intent = "determine_leave_entitlement"
 
     elif (
         "leave_balance"
-        in required_predicates
+        in requested_predicates
     ):
+
         intent = "check_leave_balance"
 
     elif (
         "parental_leave_eligible"
-        in required_predicates
+        in requested_predicates
     ):
-        intent = "determine_parental_leave_eligibility"
+
+        intent = (
+            "determine_parental_leave_eligibility"
+        )
 
     elif (
         "parental_leave_days"
-        in required_predicates
+        in requested_predicates
     ):
-        intent = "determine_parental_leave_entitlement"
+
+        intent = (
+            "determine_parental_leave_entitlement"
+        )
 
     elif (
         "management_note"
-        in required_predicates
+        in requested_predicates
     ):
-        intent = "retrieve_management_information"
+
+        intent = (
+            "retrieve_management_information"
+        )
 
     elif (
         "employment_type"
-        in required_predicates
+        in requested_predicates
     ):
-        intent = "retrieve_employment_information"
+
+        intent = (
+            "retrieve_employment_information"
+        )
 
     else:
+
         intent = "unknown"
 
     # --------------------------------------------------
-    # Explain why each predicate is needed
+    # Explain why information is needed
     # --------------------------------------------------
 
     information_needed = []
 
-    for predicate in expanded_predicates:
+    for predicate in required_predicates:
 
         if predicate == "employment_type":
+
             reason = (
                 "Determines which employee-specific "
                 "policy rule applies."
             )
 
         elif predicate == "annual_leave_days":
+
             reason = (
                 "Provides the annual leave entitlement."
             )
 
         elif predicate == "leave_balance":
+
             reason = (
                 "Provides the employee's remaining "
                 "leave balance."
             )
 
         elif predicate == "parental_leave_days":
+
             reason = (
                 "Provides the number of parental "
                 "leave days available."
             )
 
         elif predicate == "parental_leave_eligible":
+
             reason = (
                 "Determines whether the employee is "
                 "eligible for parental leave."
             )
 
         elif predicate == "management_note":
+
             reason = (
-                "Provides relevant management information "
-                "about the employee."
+                "Provides relevant management "
+                "information about the employee."
             )
 
         else:
+
             reason = (
-                "Provides information required by "
-                "the user's task."
+                "Provides information required "
+                "by the user's task."
             )
 
         information_needed.append({
@@ -317,22 +394,20 @@ def interpret_task(query):
     # Build task specification
     # --------------------------------------------------
 
-    task = {
+    return {
         "entity": entity,
 
         "intent": intent,
 
         "information_needed": information_needed,
 
-        "required_predicates": expanded_predicates,
+        "required_predicates": required_predicates,
 
         "constraints": {
             "current_only": True,
         },
     }
-
-    return task
-
+    
 if __name__ == "__main__":
 
     query = input(
