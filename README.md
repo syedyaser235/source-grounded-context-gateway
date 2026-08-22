@@ -1,8 +1,3 @@
-Absolutely. At this point, the README should document **what the project is, the architecture, what we've implemented, how to run it, and what remains**—without pretending the evaluation/LLM layer is finished.
-
-Here is a good first version of `README.md`:
-
-````markdown
 # Source-Grounded Context Gateway for HR Agents
 
 A small source-grounded context gateway for an HR assistant agent.
