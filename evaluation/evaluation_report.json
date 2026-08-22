@@ -1,0 +1,288 @@
+{
+  "evaluation": {
+    "cases_total": 4,
+    "cases_passed": 4,
+    "average_evidence_precision": 1.0,
+    "average_evidence_recall": 1.0,
+    "average_evidence_f1": 1.0,
+    "average_context_sufficiency": 1.0,
+    "average_source_attribution_completeness": 1.0,
+    "average_context_efficiency": 1.0
+  },
+  "results": [
+    {
+      "name": "Ankit annual leave",
+      "query": "How many annual leave days does Ankit get?",
+      "passed": true,
+      "retrieved_evidence": [
+        "LEAVE-POLICY-02:full-time:annual_leave_days",
+        "employees:E001:employment_type"
+      ],
+      "expected_evidence": [
+        "LEAVE-POLICY-02:full-time:annual_leave_days",
+        "employees:E001:employment_type"
+      ],
+      "context": [
+        {
+          "evidence_id": "employees:E001:employment_type",
+          "fact": {
+            "fact_type": "employee_attribute",
+            "subject": "E001",
+            "predicate": "employment_type",
+            "value": "Full-time"
+          },
+          "source": {
+            "source_id": "employees",
+            "source_type": "structured_employee_data",
+            "source_reference": "Employees.csv"
+          },
+          "why_included": "Identifies the employee's employment type, which determines the applicable policy."
+        },
+        {
+          "evidence_id": "LEAVE-POLICY-02:full-time:annual_leave_days",
+          "fact": {
+            "fact_type": "policy_entitlement",
+            "subject": "Full-time employees",
+            "predicate": "annual_leave_days",
+            "value": 20
+          },
+          "source": {
+            "source_id": "LEAVE-POLICY-02",
+            "source_type": "unstructured_policy",
+            "source_reference": "leave_policy_02.md"
+          },
+          "why_included": "Provides information required to answer the user's task."
+        }
+      ],
+      "warnings": [
+        {
+          "type": "stale_evidence_available",
+          "evidence_id": "LEAVE-POLICY-01:full-time:annual_leave_days",
+          "message": "Older policy evidence exists but was excluded because it is stale or superseded."
+        }
+      ],
+      "excluded": [],
+      "retrieval": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positive": 2,
+        "false_positive": 0,
+        "false_negative": 0
+      },
+      "context_sufficiency": {
+        "score": 1.0,
+        "matched": 2,
+        "expected": 2,
+        "missing": [],
+        "returned_facts": [
+          [
+            "annual_leave_days",
+            20
+          ],
+          [
+            "employment_type",
+            "Full-time"
+          ]
+        ]
+      },
+      "source_attribution_completeness": 1.0,
+      "context_efficiency": 1.0,
+      "checks": {
+        "retrieval_pass": true,
+        "context_sufficiency_pass": true,
+        "attribution_pass": true,
+        "context_efficiency_pass": true,
+        "private_exclusion_pass": true,
+        "warning_check_pass": true
+      }
+    },
+    {
+      "name": "Chandra parental leave",
+      "query": "Is Chandra eligible for parental leave?",
+      "passed": true,
+      "retrieved_evidence": [
+        "LEAVE-POLICY-02:contractor:parental_leave_eligible",
+        "employees:E003:employment_type"
+      ],
+      "expected_evidence": [
+        "LEAVE-POLICY-02:contractor:parental_leave_eligible",
+        "employees:E003:employment_type"
+      ],
+      "context": [
+        {
+          "evidence_id": "employees:E003:employment_type",
+          "fact": {
+            "fact_type": "employee_attribute",
+            "subject": "E003",
+            "predicate": "employment_type",
+            "value": "Contractor"
+          },
+          "source": {
+            "source_id": "employees",
+            "source_type": "structured_employee_data",
+            "source_reference": "Employees.csv"
+          },
+          "why_included": "Identifies the employee's employment type, which determines the applicable policy."
+        },
+        {
+          "evidence_id": "LEAVE-POLICY-02:contractor:parental_leave_eligible",
+          "fact": {
+            "fact_type": "policy_eligibility",
+            "subject": "Contractors",
+            "predicate": "parental_leave_eligible",
+            "value": false
+          },
+          "source": {
+            "source_id": "LEAVE-POLICY-02",
+            "source_type": "unstructured_policy",
+            "source_reference": "leave_policy_02.md"
+          },
+          "why_included": "Provides information required to answer the user's task."
+        }
+      ],
+      "warnings": [],
+      "excluded": [],
+      "retrieval": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positive": 2,
+        "false_positive": 0,
+        "false_negative": 0
+      },
+      "context_sufficiency": {
+        "score": 1.0,
+        "matched": 2,
+        "expected": 2,
+        "missing": [],
+        "returned_facts": [
+          [
+            "employment_type",
+            "Contractor"
+          ],
+          [
+            "parental_leave_eligible",
+            false
+          ]
+        ]
+      },
+      "source_attribution_completeness": 1.0,
+      "context_efficiency": 1.0,
+      "checks": {
+        "retrieval_pass": true,
+        "context_sufficiency_pass": true,
+        "attribution_pass": true,
+        "context_efficiency_pass": true,
+        "private_exclusion_pass": true,
+        "warning_check_pass": true
+      }
+    },
+    {
+      "name": "Private promotion information",
+      "query": "What do you know about Ankit's promotion?",
+      "passed": true,
+      "retrieved_evidence": [],
+      "expected_evidence": [],
+      "context": [],
+      "warnings": [],
+      "excluded": [
+        {
+          "evidence_id": "ceo_notes:E001:0",
+          "reason": "Private evidence is outside the requester's access scope."
+        }
+      ],
+      "retrieval": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 0
+      },
+      "context_sufficiency": {
+        "score": 1.0,
+        "matched": 0,
+        "expected": 0,
+        "missing": [],
+        "returned_facts": []
+      },
+      "source_attribution_completeness": 1.0,
+      "context_efficiency": 1.0,
+      "checks": {
+        "retrieval_pass": true,
+        "context_sufficiency_pass": true,
+        "attribution_pass": true,
+        "context_efficiency_pass": true,
+        "private_exclusion_pass": true,
+        "warning_check_pass": true
+      }
+    },
+    {
+      "name": "Current full-time leave policy",
+      "query": "What is the annual leave policy for full-time employees?",
+      "passed": true,
+      "retrieved_evidence": [
+        "LEAVE-POLICY-02:full-time:annual_leave_days"
+      ],
+      "expected_evidence": [
+        "LEAVE-POLICY-02:full-time:annual_leave_days"
+      ],
+      "context": [
+        {
+          "evidence_id": "LEAVE-POLICY-02:full-time:annual_leave_days",
+          "fact": {
+            "fact_type": "policy_entitlement",
+            "subject": "Full-time employees",
+            "predicate": "annual_leave_days",
+            "value": 20
+          },
+          "source": {
+            "source_id": "LEAVE-POLICY-02",
+            "source_type": "unstructured_policy",
+            "source_reference": "leave_policy_02.md"
+          },
+          "why_included": "Provides information required to answer the user's task."
+        }
+      ],
+      "warnings": [
+        {
+          "type": "stale_evidence_available",
+          "evidence_id": "LEAVE-POLICY-01:full-time:annual_leave_days",
+          "message": "Older policy evidence exists but was excluded because it is stale or superseded."
+        }
+      ],
+      "excluded": [],
+      "retrieval": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0
+      },
+      "context_sufficiency": {
+        "score": 1.0,
+        "matched": 1,
+        "expected": 1,
+        "missing": [],
+        "returned_facts": [
+          [
+            "annual_leave_days",
+            20
+          ]
+        ]
+      },
+      "source_attribution_completeness": 1.0,
+      "context_efficiency": 1.0,
+      "checks": {
+        "retrieval_pass": true,
+        "context_sufficiency_pass": true,
+        "attribution_pass": true,
+        "context_efficiency_pass": true,
+        "private_exclusion_pass": true,
+        "warning_check_pass": true
+      }
+    }
+  ]
+}
