@@ -5,7 +5,7 @@ A small context gateway that retrieves the **minimum source-grounded context** r
 
 The gateway combines structured and unstructured HR sources, preserves provenance and access information, filters stale/private evidence, and returns an auditable context package.
 
-For detailed implementation documentation, see [`DOCUMENTATION.md`](DOCUMENTATION.md).
+For detailed implementation documentation, see [`DOCUMENTATION.md`](https://github.com/syedyaser235/source-grounded-context-gateway/blob/main/documentation.md).
 
 ---
 
