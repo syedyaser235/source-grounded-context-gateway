@@ -43,7 +43,7 @@ Minimum Grounded Context
 Downstream Agent
 ````
 
-The detailed architecture and data flow are documented in [`DOCUMENTATION.md`](DOCUMENTATION.md).
+The detailed architecture and data flow are documented in [`DOCUMENTATION.md`](https://github.com/syedyaser235/source-grounded-context-gateway/blob/main/documentation.md).
 
 ---
 
@@ -75,7 +75,7 @@ The gateway demonstrates:
 * Structured + unstructured evidence combination
 * Evidence attribution and inclusion rationale
 
-See [`DOCUMENTATION.md`](DOCUMENTATION.md) for details.
+See [`DOCUMENTATION.md`](https://github.com/syedyaser235/source-grounded-context-gateway/blob/main/documentation.md) for details.
 
 ---
 
@@ -176,7 +176,7 @@ Context efficiency:             100%
 
 The evaluation also checks private-information exclusion and stale-evidence warnings.
 
-See [`evaluation/evaluation_report.json`](evaluation/evaluation_report.json) for the detailed results and [`DOCUMENTATION.md`](DOCUMENTATION.md) for metric definitions.
+See  [`DOCUMENTATION.md`](https://github.com/syedyaser235/source-grounded-context-gateway/blob/main/documentation.md) for metric definitions.
 
 ---
 
