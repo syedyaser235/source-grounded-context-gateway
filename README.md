@@ -539,16 +539,6 @@ source-grounded-context-gateway/
 ├── README.md
 └── .gitignore
 ```
-
-Python-generated `__pycache__` directories and `.pyc` files should not be committed.
-
-Recommended `.gitignore` entries:
-
-```text
-__pycache__/
-*.py[cod]
-```
-
 ---
 
 ## Running the Current Prototype
