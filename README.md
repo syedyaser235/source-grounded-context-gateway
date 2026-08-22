@@ -237,5 +237,3 @@ ChatGPT was used for architecture discussions, implementation assistance, debugg
 
 Details on AI usage, failures, manual changes, and audit steps are documented in [`AGENT_WORKFLOW.md`](https://github.com/syedyaser235/source-grounded-context-gateway/blob/main/Agent-workflow.md).
 
-```
-```
